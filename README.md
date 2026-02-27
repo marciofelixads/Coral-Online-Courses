@@ -14,6 +14,18 @@
   <a href="#installation">Installation</a>
 </p>
 
+<p align="center">
+  <b>🌟 Live Demo:</b> <a href="https://www.coralcursos.com/" target="_blank">CoralCursos.com</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
+  <img src="https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens" />
+</p>
+
 ## Overview
 
 CoralCursos is an end-to-end e-learning platform architecture designed to deliver high-quality courses with maximum performance. The system operates autonomously with a compiled static React SPA frontend and a highly specialized JSON REST API built with Vanilla PHP.
@@ -119,5 +131,6 @@ Since the frontend is already a compiled SPA, simply point the virtual host (Apa
 
 ## Developer
 
-Built by Marcio Felix
-*Full Stack Software Engineer*
+Built by **Marcio Felix**  
+*Full Stack Software Engineer*  
+📸 Instagram: [@marcio\_4589](https://instagram.com/marcio_4589)

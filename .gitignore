@@ -1,0 +1,28 @@
+# Dependencies
+/api/vendor/
+/node_modules/
+
+# Environment Variables
+/api/.env
+.env
+.env.*
+!.env.example
+
+# IDEs and OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.log
+
+# Caches and builds
+/assets/.cache
+*.tar.gz
+*.sql
+*.zip
+/api/uploads/*
+!/api/uploads/.gitkeep
+
+# Temp folders
+/temp_extract/
+/temp/

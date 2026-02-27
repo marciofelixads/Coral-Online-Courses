@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Premium LMS | Plataforma de Ensino</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #135bec;
+            --primary-rgb: 19, 91, 236;
+        }
+
+        .theme-red {
+            --primary: #991b1b;
+            --primary-rgb: 153, 27, 27;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #282e39;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Smooth transitions for theme switching */
+        * {
+            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+    </style>
+
+    <script>
+        /**
+         * GATEKEEPER: Client-side protection for sensitive routes.
+         */
+        (function () {
+            // Early theme initialization
+            const savedTheme = localStorage.getItem('lms-theme') || 'dark';
+            if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+            const savedAccent = localStorage.getItem('lms-accent') || 'blue';
+            if (savedAccent === 'red') document.documentElement.classList.add('theme-red');
+
+            // Block unauthorized access to fragments like /#/admin
+            const checkAuth = () => {
+                if (window.location.hash.includes('/admin')) {
+                    const hasToken = document.cookie.split('; ').some(row => row.trim().startsWith('token='));
+                    if (!hasToken) {
+                        console.warn('GATEKEEPER: Acesso ao dashboard bloqueado - Token não encontrado.');
+                        window.location.href = '/';
+                    }
+                }
+            };
+            checkAuth();
+            window.addEventListener('hashchange', checkAuth);
+        })();
+
+        window.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--primary)',
+                        'bg-dark': '#0b0e14',
+                        'surface-dark': '#111318',
+                        'border-dark': '#282e39',
+                    },
+                    fontFamily: {
+                        sans: ['Lexend', 'sans-serif'],
+                        display: ['Lexend', 'sans-serif'],
+                    },
+                    animation: {
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'slide-left': 'slideLeft 0.3s ease-out',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { transform: 'translateY(100%)' },
+                            '100%': { transform: 'translateY(0)' },
+                        },
+                        slideLeft: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Video Player APIs for Advanced Security and Control -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="https://player.vimeo.com/api/player.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react": "https://esm.sh/react@^19.2.3",
+        "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0"
+      }
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-C6Sjahkl.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CvFoRGrQ.css">
+
+    <!-- Custom Menu Injection Script (ULTRA-RESILIENT VERSION) -->
+    <script>
+        function injectAdminMenuItem() {
+            console.log('DEBUG: [Menu Injection] Iniciando monitoramento...');
+            let attempts = 0;
+            const maxAttempts = 120; // 60 seconds
+
+            const checkInterval = setInterval(() => {
+                attempts++;
+
+                // 1. Find the sidebar by various possible selectors
+                const sidebar = document.querySelector('nav') ||
+                    document.querySelector('aside') ||
+                    document.querySelector('[class*="sidebar"]') ||
+                    document.querySelector('.flex-col.h-full') ||
+                    document.querySelector('#sidebar');
+
+                if (sidebar) {
+                    // 2. Identify all possible anchor points
+                    const elements = Array.from(sidebar.querySelectorAll('a, button, div, span, p, li'));
+                    const targetLabels = ['Alunos', 'Estudantes', 'Professores', 'Dashboard', 'Início'];
+                    let anchorPoint = null;
+
+                    for (const label of targetLabels) {
+                        anchorPoint = elements.find(el => {
+                            const t = el.textContent.trim().toLowerCase();
+                            const target = label.toLowerCase();
+                            return t === target || t.includes(target);
+                        });
+                        if (anchorPoint) break;
+                    }
+
+                    if (anchorPoint && !document.querySelector('[data-admin-menu-injected]')) {
+                        console.log('DEBUG: [Menu Injection] Ponto de ancoragem encontrado:', anchorPoint.textContent.trim());
+
+                        // 3. Find the interactive parent (A, BUTTON, or LI)
+                        let container = anchorPoint;
+                        while (container &&
+                            !['A', 'BUTTON', 'LI'].includes(container.tagName) &&
+                            container !== sidebar) {
+                            container = container.parentElement;
+                        }
+
+                        if (!container || container === sidebar) container = anchorPoint;
+
+                        // 4. Create and configure the new item
+                        const adminMenuItem = container.cloneNode(true);
+                        adminMenuItem.setAttribute('data-admin-menu-injected', 'true');
+                        adminMenuItem.style.opacity = '1';
+                        adminMenuItem.style.visibility = 'visible';
+                        adminMenuItem.style.display = 'flex'; // Ensure visibility
+
+                        // Clear active states if any (common in React routers)
+                        adminMenuItem.classList.remove('bg-primary', 'text-white', 'active');
+                        adminMenuItem.querySelectorAll('*').forEach(child => {
+                            child.classList.remove('bg-primary', 'text-white', 'active');
+                        });
+
+                        // 5. Update text carefully
+                        const walker = document.createTreeWalker(adminMenuItem, NodeFilter.SHOW_TEXT, null, false);
+                        let node;
+                        let textSet = false;
+                        while (node = walker.nextNode()) {
+                            if (node.textContent.trim().length > 1 && !textSet) {
+                                node.textContent = 'User';
+                                textSet = true;
+                            } else if (textSet) {
+                                node.textContent = '';
+                            }
+                        }
+
+                        // 6. Update icon
+                        const iconEl = adminMenuItem.querySelector('.material-symbols-outlined, [class*="icon"], svg');
+                        if (iconEl) {
+                            if (iconEl.tagName === 'SPAN') {
+                                iconEl.textContent = 'admin_panel_settings';
+                            } else if (iconEl.tagName === 'svg') {
+                                iconEl.style.color = 'currentColor';
+                                // Optional: replace SVG path with admin icon
+                            }
+                        }
+
+                        // 7. Bind navigation
+                        if (adminMenuItem.tagName === 'A') adminMenuItem.href = '/admin-users.php';
+                        adminMenuItem.onclick = (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            window.location.href = '/admin-users.php';
+                        };
+
+                        // 8. Inject!
+                        container.parentNode.insertBefore(adminMenuItem, container.nextSibling);
+                        console.log('SUCCESS: [Menu Injection] Menu "User" injetado com sucesso após ' + (attempts * 0.5) + 's');
+                        clearInterval(checkInterval);
+                    }
+                }
+
+                if (attempts >= maxAttempts) {
+                    console.warn('TIMEOUT: [Menu Injection] Não foi possível injetar o menu após 60s.');
+                    clearInterval(checkInterval);
+                }
+            }, 500);
+        }
+
+        // Run as soon as possible and also on full load
+        if (document.readyState === 'complete') {
+            injectAdminMenuItem();
+        } else {
+            window.addEventListener('load', injectAdminMenuItem);
+        }
+    </script>
+
+</head>
+
+<body
+    class="bg-slate-50 dark:bg-bg-dark text-slate-900 dark:text-slate-100 min-h-screen selection:bg-primary selection:text-white">
+    <div id="root"></div>
+</body>
+
+</html>

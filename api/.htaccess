@@ -1,0 +1,15 @@
+# PHP Upload Limits
+php_value upload_max_filesize 500M
+php_value post_max_size 500M
+php_value memory_limit 512M
+php_value max_execution_time 300
+php_value max_input_time 300
+
+# Apache limits
+LimitRequestBody 524288000
+
+# Routing
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]

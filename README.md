@@ -28,6 +28,35 @@ The core of the application utilizes a custom MVC framework that connects direct
 - **📊 Real-time Progress Tracking**: Algorithmic position saving and percentage completion to pick up exactly where you left off.
 - **⚙️ Dynamic Platform Settings**: Real-time white-label customization updating UI colors, titles, and branding instantly.
 
+## 📸 Platform Gallery
+
+<details>
+<summary><b>Click to view Screenshots of the Platform</b></summary>
+<br>
+
+<p align="center">
+  <img src="img/Screenshot_1.png" width="48%" />
+  <img src="img/Screenshot_2.png" width="48%" />
+</p>
+<p align="center">
+  <img src="img/Screenshot_3.png" width="48%" />
+  <img src="img/Screenshot_4.png" width="48%" />
+</p>
+<p align="center">
+  <img src="img/Screenshot_5.png" width="48%" />
+  <img src="img/Screenshot_6.png" width="48%" />
+</p>
+<p align="center">
+  <img src="img/Screenshot_7.png" width="48%" />
+  <img src="img/Screenshot_8.png" width="48%" />
+</p>
+<p align="center">
+  <img src="img/Screenshot_8_aluno1.png" width="48%" />
+  <img src="img/Screenshot_8_aluno_5.png" width="48%" />
+</p>
+
+</details>
+
 ## Technology Stack
 
 ### Frontend & UI
